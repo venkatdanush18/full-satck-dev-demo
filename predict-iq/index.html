@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PredictIQ | Browser ML Model Playground</title>
+    <meta name="description" content="Simulate, train, and inspect linear regression predictions live in the browser.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Nav -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Portfolio Hub</a>
+            <div class="logo"><i class="fa-solid fa-microchip"></i> Predict<span>IQ</span></div>
+            <span class="nav-tagline">Real-Time ML Interpreter</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="dashboard-grid">
+            <!-- Left Column: Input Sliders -->
+            <aside class="sidebar">
+                <!-- Feature Sliders Card -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-sliders"></i> House Characteristics</h2>
+                    <p class="card-subtitle">Adjust the input parameters to predict the market valuation.</p>
+                    
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Home Size (Sq Ft)</span>
+                            <span class="slider-value" id="val-sqft">2,000</span>
+                        </div>
+                        <input type="range" id="input-sqft" min="500" max="5000" step="50" value="2000">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Bedrooms</span>
+                            <span class="slider-value" id="val-beds">3</span>
+                        </div>
+                        <input type="range" id="input-beds" min="1" max="6" step="1" value="3">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Bathrooms</span>
+                            <span class="slider-value" id="val-baths">2</span>
+                        </div>
+                        <input type="range" id="input-baths" min="1" max="5" step="0.5" value="2">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Neighborhood Rating</span>
+                            <span class="slider-value" id="val-location">6/10</span>
+                        </div>
+                        <input type="range" id="input-location" min="1" max="10" step="1" value="6">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>House Age (Years)</span>
+                            <span class="slider-value" id="val-age">15</span>
+                        </div>
+                        <input type="range" id="input-age" min="0" max="80" step="1" value="15">
+                    </div>
+                </div>
+
+                <!-- Training Parameters -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-gear"></i> Model Parameters</h2>
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Learning Rate (alpha)</span>
+                            <span class="slider-value">0.05</span>
+                        </div>
+                        <input type="range" min="0.01" max="0.2" step="0.01" value="0.05">
+                    </div>
+                    <button class="btn btn-action" id="retrain-btn">Re-Train Model <i class="fa-solid fa-rotate"></i></button>
+                </div>
+            </aside>
+
+            <!-- Right Column: Predict & Explanations -->
+            <section class="main-content">
+                <!-- Main Prediction Output -->
+                <div class="card prediction-card">
+                    <div class="prediction-box">
+                        <div class="pred-label">Predicted Market Price</div>
+                        <div class="pred-price" id="predicted-price">$0</div>
+                        <div class="model-meta"><i class="fa-solid fa-circle-check"></i> Linear Regression Model Converged</div>
+                    </div>
+                </div>
+
+                <!-- SHAP Explanation Bar Chart -->
+                <div class="card shap-card">
+                    <h2 class="card-title"><i class="fa-solid fa-chart-bar"></i> SHAP Feature Contributions</h2>
+                    <p class="card-subtitle">Visualizes how each characteristic drives the price above or below the baseline average ($150,000).</p>
+                    
+                    <div class="shap-list" id="shap-chart-output">
+                        <!-- Populated Dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Live Training Convergence Graph -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-wave-square"></i> Training Convergence (Loss curve)</h2>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="loss-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 PredictIQ ML Sandbox. Math compiled in vanilla client-side JS.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

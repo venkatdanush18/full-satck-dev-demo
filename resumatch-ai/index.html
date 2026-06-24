@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResuMatch AI | NLP Resume Analyzer</title>
+    <meta name="description" content="Calculate resume-to-job ATS match rate using client-side TF-IDF and Cosine Similarity.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Nav -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Portfolio Hub</a>
+            <div class="logo"><i class="fa-solid fa-file-invoice"></i> ResuMatch<span>AI</span></div>
+            <span class="nav-tagline">NLP Matcher Sandbox</span>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+        <div class="dashboard-grid">
+            <!-- Left Side: Inputs -->
+            <section class="input-panel">
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-briefcase"></i> 1. Job Description</h2>
+                    <p class="card-subtitle">Paste the targeted job posting text below.</p>
+                    <div class="form-group">
+                        <textarea id="job-description" rows="8" placeholder="Paste job requirements..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2 class="card-title"><i class="fa-solid fa-file-pdf"></i> 2. Resume Text</h2>
+                        <button id="load-sample-btn" class="btn btn-secondary btn-sm">Load Sample Resume</button>
+                    </div>
+                    <p class="card-subtitle">Paste your plain text resume content below.</p>
+                    <div class="form-group">
+                        <textarea id="resume-text" rows="10" placeholder="Paste resume details..."></textarea>
+                    </div>
+                    <button id="analyze-btn" class="btn btn-action">Analyze Match Rate <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                </div>
+            </section>
+
+            <!-- Right Side: Results & Explanations -->
+            <section class="results-panel">
+                <!-- Circular Score Gauge -->
+                <div class="card score-card">
+                    <h2 class="card-title"><i class="fa-solid fa-percentage"></i> ATS Match Score</h2>
+                    <div class="score-container">
+                        <div class="progress-ring-wrapper">
+                            <svg class="progress-ring" width="160" height="160">
+                                <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                <circle id="progress-circle" class="progress-ring-circle" stroke="#10b981" stroke-width="12" stroke-dasharray="440" stroke-dashoffset="440" fill="transparent" r="70" cx="80" cy="80"/>
+                            </svg>
+                            <div class="score-text" id="score-percentage">0%</div>
+                        </div>
+                        <div class="score-evaluation" id="score-evaluation-text">
+                            <h3>Awaiting Analysis</h3>
+                            <p>Click "Analyze Match Rate" to execute the local TF-IDF & Cosine Similarity processor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keywords Match Analysis -->
+                <div class="card keywords-card">
+                    <h2 class="card-title"><i class="fa-solid fa-tag"></i> Keyword Analysis</h2>
+                    <p class="card-subtitle">Identifies critical terms matched and suggestions to improve ATS parsing.</p>
+                    
+                    <div class="keywords-grid">
+                        <div class="keyword-column">
+                            <h3 class="col-title matched"><i class="fa-solid fa-circle-check"></i> Matched Keywords</h3>
+                            <div class="keyword-pills" id="matched-keywords">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        <div class="keyword-column">
+                            <h3 class="col-title missing"><i class="fa-solid fa-triangle-exclamation"></i> Missing / Low Count</h3>
+                            <div class="keyword-pills" id="missing-keywords">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optimization Feedbacks -->
+                <div class="card feedback-card">
+                    <h2 class="card-title"><i class="fa-solid fa-lightbulb"></i> Tailored Recommendations</h2>
+                    <ul class="feedback-list" id="feedback-list">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 ResuMatch AI. NLP parsing calculated fully client-side.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

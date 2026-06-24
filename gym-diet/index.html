@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseFit | Gym Coach & Diet Planner</title>
+    <meta name="description" content="Calculate TDEE, track macros, generate custom workouts, and browse exercises.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Portfolio Hub</a>
+            <div class="logo"><i class="fa-solid fa-dumbbell"></i> Pulse<span>Fit</span></div>
+            <div class="nav-links">
+                <button class="nav-tab active" data-tab="tab-diet"><i class="fa-solid fa-utensils"></i> Diet & Macros</button>
+                <button class="nav-tab" data-tab="tab-workouts"><i class="fa-solid fa-calendar-days"></i> Workout Planner</button>
+                <button class="nav-tab" data-tab="tab-exercises"><i class="fa-solid fa-book-open"></i> Exercise Library</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- TAB 1: DIET & MACROS -->
+        <section id="tab-diet" class="tab-content active">
+            <div class="grid-layout">
+                <!-- Calculator Panel -->
+                <div class="card panel-left">
+                    <h2 class="card-title"><i class="fa-solid fa-calculator"></i> Macro & Calorie Calculator</h2>
+                    <p class="card-subtitle">Calculate your TDEE (Total Daily Energy Expenditure) and custom macro targets.</p>
+                    <form id="macro-form" class="form-grid">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="age">Age (years)</label>
+                                <input type="number" id="age" required min="10" max="100" value="25">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" required min="30" max="250" value="70">
+                            </div>
+                            <div class="input-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" required min="100" max="250" value="175">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity" required>
+                                <option value="1.2">Sedentary (Little to no exercise)</option>
+                                <option value="1.375">Lightly Active (Light exercise 1-3 days/wk)</option>
+                                <option value="1.55" selected>Moderately Active (Moderate exercise 3-5 days/wk)</option>
+                                <option value="1.725">Very Active (Hard exercise 6-7 days/wk)</option>
+                                <option value="1.9">Extra Active (Very hard physical job/training)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fitness-goal">Goal</label>
+                            <select id="fitness-goal" required>
+                                <option value="lose">Lose Weight (Fat Cut)</option>
+                                <option value="maintain" selected>Maintain Weight</option>
+                                <option value="gain">Gain Weight (Muscle Build)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="macro-split">Preferred Macro Split</label>
+                            <select id="macro-split" required>
+                                <option value="balanced" selected>Balanced (40% Carbs, 30% Protein, 30% Fat)</option>
+                                <option value="high-protein">High Protein (35% Carbs, 40% Protein, 25% Fat)</option>
+                                <option value="low-carb">Low Carb / Keto (10% Carbs, 35% Protein, 55% Fat)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-action">Calculate Targets <i class="fa-solid fa-bolt"></i></button>
+                    </form>
+                </div>
+
+                <!-- Results & Meal Plan Panel -->
+                <div class="panel-right">
+                    <!-- Metrics Card -->
+                    <div class="card results-card">
+                        <h2 class="card-title"><i class="fa-solid fa-square-poll-vertical"></i> Your Target Metrics</h2>
+                        <div class="results-grid-inner" id="results-placeholder">
+                            <p class="placeholder-text">Fill in the calculator details and hit 'Calculate' to see your nutrition requirements.</p>
+                        </div>
+                    </div>
+
+                    <!-- Meal Plan Card -->
+                    <div class="card meal-plan-card" style="display: none;" id="meal-plan-section">
+                        <h2 class="card-title"><i class="fa-solid fa-apple-whole"></i> Suggested Daily Meal Plan</h2>
+                        <div class="meal-list" id="meal-suggestions">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: WORKOUT PLANNER -->
+        <section id="tab-workouts" class="tab-content">
+            <div class="grid-layout">
+                <!-- Selector Panel -->
+                <div class="card panel-left">
+                    <h2 class="card-title"><i class="fa-solid fa-calendar-plus"></i> Workout Routine Generator</h2>
+                    <p class="card-subtitle">Generate a scientifically backed, targeted gym program tailored to your goals.</p>
+                    <form id="workout-form" class="form-grid">
+                        <div class="input-group">
+                            <label for="workout-experience">Experience Level</label>
+                            <select id="workout-experience" required>
+                                <option value="beginner">Beginner (Starting out, basic movements)</option>
+                                <option value="intermediate" selected>Intermediate (1+ years of training)</option>
+                                <option value="advanced">Advanced (Consistent weight lifting background)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="workout-split">Routine Split</label>
+                            <select id="workout-split" required>
+                                <option value="ppl" selected>Push, Pull, Legs (3-6 Days/wk)</option>
+                                <option value="upper-lower">Upper / Lower Split (4 Days/wk)</option>
+                                <option value="fullbody">Full Body (3 Days/wk)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="workout-days">Days per Week</label>
+                            <select id="workout-days" required>
+                                <option value="3">3 Days</option>
+                                <option value="4">4 Days</option>
+                                <option value="5" selected>5 Days</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-action">Generate Routine <i class="fa-solid fa-dumbbell"></i></button>
+                    </form>
+                </div>
+
+                <!-- Display Panel -->
+                <div class="panel-right">
+                    <div class="card workout-results-card">
+                        <h2 class="card-title"><i class="fa-solid fa-list-check"></i> Your Training Schedule</h2>
+                        <div class="workout-plan-container" id="workout-plan-output">
+                            <p class="placeholder-text">Submit the form to generate your personal workout split.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: EXERCISE LIBRARY -->
+        <section id="tab-exercises" class="tab-content">
+            <div class="card search-card">
+                <div class="search-header">
+                    <h2><i class="fa-solid fa-magnifying-glass"></i> Exercise Directory</h2>
+                    <p>Search over 15+ fundamental compound and isolation movements with form details.</p>
+                </div>
+                <div class="search-controls">
+                    <div class="search-bar-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="exercise-search" placeholder="Search by name or muscle group (e.g. Bench, Squat, Chest, Legs)...">
+                    </div>
+                    <select id="muscle-filter">
+                        <option value="all">All Muscles</option>
+                        <option value="chest">Chest</option>
+                        <option value="back">Back</option>
+                        <option value="legs">Legs</option>
+                        <option value="shoulders">Shoulders</option>
+                        <option value="arms">Arms / Core</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="exercises-grid" id="exercise-list-output">
+                <!-- Exercises will be loaded here dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 PulseFit Planner. Built fully responsive client-side.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

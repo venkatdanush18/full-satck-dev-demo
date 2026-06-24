@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venkat Danush | Data Scientist & Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Venkat Danush, showcasing interactive data science, machine learning, and full stack web projects.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas for Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Ambient Glow Effects -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">VD<span>.ds</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero-section">
+        <div class="hero-content">
+            <span class="hero-subtitle">WELCOME TO MY DIGITAL SPACE</span>
+            <h1 class="hero-title">Hi, I'm <span class="highlight-text">Venkat Danush</span></h1>
+            <h2 class="hero-typewriter">I specialize in <span class="typewriter-text" id="typewriter"></span><span class="cursor">|</span></h2>
+            <p class="hero-desc">Bridging the gap between raw data and impactful business decisions. Exploring Machine Learning, Predictive Modeling, and Interactive Web Applications.</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+            <div class="social-links">
+                <a href="#" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" target="_blank" aria-label="Kaggle"><i class="fa-brands fa-kaggle"></i></a>
+                <a href="mailto:danushvenkat0@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="visual-globe">
+                <div class="globe-ring ring-1"></div>
+                <div class="globe-ring ring-2"></div>
+                <div class="globe-ring ring-3"></div>
+                <div class="globe-center">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-header">
+            <span class="section-tag">BACKGROUND</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-card card-glass info-card">
+                <h3>Who I Am</h3>
+                <p>I am a passionate <strong>Data Science Specialist</strong> who thrives on unraveling complex data patterns. My background merges statistical rigor with modern full stack development to construct systems that do not just analyze data, but present it interactively and intuitively.</p>
+                <p>I believe that data is only as valuable as the decisions it empowers. That's why I build web tools that make machine learning models, natural language processing, and advanced analytics accessible to everyone.</p>
+            </div>
+            <div class="about-card card-glass stats-card">
+                <div class="stat-item">
+                    <span class="stat-number">4+</span>
+                    <span class="stat-label">Interactive Apps Built</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Model Accuracy Target</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Python</span>
+                    <span class="stat-label">Primary Stack</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="section-header">
+            <span class="section-tag">COMPETENCIES</span>
+            <h2 class="section-title">My Tech Stack</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="skills-grid">
+            <!-- Machine Learning -->
+            <div class="skill-category card-glass">
+                <div class="category-header">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>Machine Learning</h3>
+                </div>
+                <ul class="skill-list">
+                    <li><span>Scikit-Learn</span><div class="bar-container"><div class="bar-fill" style="width: 90%;"></div></div></li>
+                    <li><span>TensorFlow / Keras</span><div class="bar-container"><div class="bar-fill" style="width: 75%;"></div></div></li>
+                    <li><span>Regression & Classification</span><div class="bar-container"><div class="bar-fill" style="width: 95%;"></div></div></li>
+                    <li><span>NLP & Sentiment Analysis</span><div class="bar-container"><div class="bar-fill" style="width: 80%;"></div></div></li>
+                </ul>
+            </div>
+
+            <!-- Data & Analytics -->
+            <div class="skill-category card-glass">
+                <div class="category-header">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Data & Analytics</h3>
+                </div>
+                <ul class="skill-list">
+                    <li><span>Pandas & NumPy</span><div class="bar-container"><div class="bar-fill" style="width: 95%;"></div></div></li>
+                    <li><span>SQL / Database Querying</span><div class="bar-container"><div class="bar-fill" style="width: 85%;"></div></div></li>
+                    <li><span>Data Visualization (Matplotlib, Seaborn)</span><div class="bar-container"><div class="bar-fill" style="width: 90%;"></div></div></li>
+                    <li><span>Statistical Analysis</span><div class="bar-container"><div class="bar-fill" style="width: 85%;"></div></div></li>
+                </ul>
+            </div>
+
+            <!-- Web Development & Tools -->
+            <div class="skill-category card-glass">
+                <div class="category-header">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Web Development & Tools</h3>
+                </div>
+                <ul class="skill-list">
+                    <li><span>HTML5 & CSS3 (Modern Responsive)</span><div class="bar-container"><div class="bar-fill" style="width: 85%;"></div></div></li>
+                    <li><span>JavaScript (ES6+ & Async APIs)</span><div class="bar-container"><div class="bar-fill" style="width: 80%;"></div></div></li>
+                    <li><span>Git & Version Control</span><div class="bar-container"><div class="bar-fill" style="width: 90%;"></div></div></li>
+                    <li><span>Data Science Visualizations (Chart.js)</span><div class="bar-container"><div class="bar-fill" style="width: 85%;"></div></div></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="section-header">
+            <span class="section-tag">SHOWCASE</span>
+            <h2 class="section-title">Interactive Projects</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="projects-grid">
+            <!-- Project 1: Gym & Diet -->
+            <div class="project-card card-glass">
+                <div class="project-image-placeholder color-gym">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">
+                        <span class="project-tag">HEALTH & WELLNESS</span>
+                    </div>
+                    <h3>PulseFit | Gym Coach & Diet Planner</h3>
+                    <p>An interactive calculator and dashboard to determine calorie/macro splits based on TDEE. Generates targeted gym workout routines and personalized meal plans.</p>
+                    <div class="project-tools">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="./gym-diet/index.html" class="project-link">Launch Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 2: DataViz Studio -->
+            <div class="project-card card-glass">
+                <div class="project-image-placeholder color-viz">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">
+                        <span class="project-tag">DATA VISUALIZATION</span>
+                    </div>
+                    <h3>DataViz Studio</h3>
+                    <p>Analyze and plot CSV datasets directly in your browser. Generates descriptive statistics summaries and customizable charts (Scatter, Line, Bar, Histograms) dynamically.</p>
+                    <div class="project-tools">
+                        <span>Chart.js</span>
+                        <span>JavaScript</span>
+                        <span>File APIs</span>
+                    </div>
+                    <a href="./dataviz-studio/index.html" class="project-link">Launch Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 3: PredictIQ -->
+            <div class="project-card card-glass">
+                <div class="project-image-placeholder color-predict">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">
+                        <span class="project-tag">MACHINE LEARNING</span>
+                    </div>
+                    <h3>PredictIQ | House Price Predictor</h3>
+                    <p>An interactive regression model playground. Tweak house characteristics and hyperparameter sliders to see real-time price predictions and SHAP-based feature importances.</p>
+                    <div class="project-tools">
+                        <span>Math.js</span>
+                        <span>CSS Grid</span>
+                        <span>Machine Learning</span>
+                    </div>
+                    <a href="./predict-iq/index.html" class="project-link">Launch Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 4: ResuMatch AI -->
+            <div class="project-card card-glass">
+                <div class="project-image-placeholder color-nlp">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">
+                        <span class="project-tag">NATURAL LANGUAGE PROCESSING</span>
+                    </div>
+                    <h3>ResuMatch AI | NLP Resume Analyzer</h3>
+                    <p>ATS optimization tool executing client-side TF-IDF keyword extractions and Cosine Similarity math. Compares your resume against job requirements to flag missing tags.</p>
+                    <div class="project-tools">
+                        <span>NLP algorithms</span>
+                        <span>Regex</span>
+                        <span>Interactive JS</span>
+                    </div>
+                    <a href="./resumatch-ai/index.html" class="project-link">Launch Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <span class="section-tag">COLLABORATION</span>
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info-panel card-glass">
+                <h3>Contact Information</h3>
+                <p>Have an interesting project, job opportunity, or dataset you want to discuss? Reach out and let's build something together.</p>
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span>Email</span>
+                            <a href="mailto:danushvenkat0@gmail.com">danushvenkat0@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span>Location</span>
+                            <p>India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form card-glass" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="e.g. jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" required placeholder="Describe your project or ideas..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                <div id="formStatus" class="form-status"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Venkat Danush. All Rights Reserved. Designed with <i class="fa-solid fa-heart"></i> for Data Science.</p>
+            <div class="footer-socials">
+                <a href="#" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:danushvenkat0@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

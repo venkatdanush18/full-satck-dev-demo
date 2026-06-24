@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataViz Studio | Interactive Data Visualizer</title>
+    <meta name="description" content="Load CSV data and generate interactive, beautiful charts instantly in the browser.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Portfolio Hub</a>
+            <div class="logo"><i class="fa-solid fa-chart-pie"></i> DataViz<span>Studio</span></div>
+            <span class="nav-tagline">Client-Side Analytics Sandbox</span>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+        <div class="dashboard-grid">
+            <!-- Sidebar: Controls & Options -->
+            <aside class="sidebar">
+                <!-- Data Source Card -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-file-csv"></i> 1. Select Dataset</h2>
+                    <div class="form-group">
+                        <label for="dataset-select">Choose Sample Dataset</label>
+                        <select id="dataset-select">
+                            <option value="iris" selected>Iris Flower Dataset (Classification)</option>
+                            <option value="housing">Real Estate Pricing (Regression)</option>
+                            <option value="students">Student Exam Scores (Performance)</option>
+                        </select>
+                    </div>
+                    <div class="divider"><span>OR</span></div>
+                    <div class="form-group">
+                        <label class="custom-file-upload">
+                            <input type="file" id="csv-file-input" accept=".csv">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Custom CSV
+                        </label>
+                        <span id="file-name-display" class="file-name-display">No custom file selected</span>
+                    </div>
+                </div>
+
+                <!-- Plot Configuration Card -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fa-solid fa-sliders"></i> 2. Configure Chart</h2>
+                    <div class="form-group">
+                        <label for="chart-type">Chart Type</label>
+                        <select id="chart-type">
+                            <option value="scatter" selected>Scatter Plot</option>
+                            <option value="bar">Bar Chart</option>
+                            <option value="line">Line Chart</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="x-axis-select">X-Axis Variable</label>
+                        <select id="x-axis-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="y-axis-select">Y-Axis Variable</label>
+                        <select id="y-axis-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="color-theme">Accent Color</label>
+                        <select id="color-theme">
+                            <option value="#6366f1" selected>Indigo Blue</option>
+                            <option value="#ec4899">Hot Pink</option>
+                            <option value="#10b981">Emerald Green</option>
+                            <option value="#f59e0b">Amber Orange</option>
+                        </select>
+                    </div>
+                    <button id="render-chart-btn" class="btn btn-action">Update Visuals <i class="fa-solid fa-rotate"></i></button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area: Visuals & Stats -->
+            <section class="main-content">
+                <!-- Visualizer Card -->
+                <div class="card chart-card">
+                    <div class="chart-header">
+                        <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Interactive Plot</h2>
+                        <span class="badge" id="data-count-badge">Loading rows...</span>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="main-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Table & Stats Grid -->
+                <div class="results-grid">
+                    <!-- Statistics Card -->
+                    <div class="card">
+                        <h2 class="card-title"><i class="fa-solid fa-calculator"></i> Numeric Summary</h2>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="summary-stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric / Column</th>
+                                        <th>Mean</th>
+                                        <th>Median</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Data Preview Card -->
+                    <div class="card">
+                        <h2 class="card-title"><i class="fa-solid fa-table-list"></i> Raw Data Preview (First 5 Rows)</h2>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="data-preview-table">
+                                <thead>
+                                    <!-- Populated dynamically -->
+                                </thead>
+                                <tbody>
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 DataViz Studio. Engineered with client-side JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

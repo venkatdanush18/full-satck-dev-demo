@@ -1,0 +1,401 @@
+/* PredictIQ UI Styling */
+:root {
+    --bg-main: #06040a;
+    --bg-card: #0d0915;
+    --accent: #ec4899; /* Neon Pink/Magenta */
+    --accent-blue: #06b6d4; /* Neon Blue */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(236, 72, 153, 0.08);
+    --border-glow: rgba(236, 72, 153, 0.15);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+/* Nav Bar */
+.nav-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.back-home-btn {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.back-home-btn:hover {
+    color: var(--accent);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo i {
+    color: var(--accent);
+}
+
+.nav-tagline {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Layout */
+.main-container {
+    max-width: 1300px;
+    margin: 2.5rem auto;
+    padding: 0 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(236, 72, 153, 0.2);
+    box-shadow: 0 8px 32px var(--border-glow);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+}
+
+.card-title i {
+    color: var(--accent);
+}
+
+.card-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+/* Slider Controls */
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+}
+
+.slider-group:last-child {
+    margin-bottom: 0;
+}
+
+.slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.slider-value {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Customized HTML Sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--accent);
+    transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.btn-action {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-blue) 100%);
+    color: #06040a;
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2);
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+}
+
+/* Prediction Output Box */
+.prediction-card {
+    background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.08), transparent), var(--bg-card);
+}
+
+.prediction-box {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.pred-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.pred-price {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.model-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+/* SHAP Feature Lists */
+.shap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.shap-row {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.shap-name {
+    width: 150px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.shap-bar-container {
+    flex-grow: 1;
+    height: 16px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 1rem;
+}
+
+.shap-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease-out;
+}
+
+.shap-bar.positive {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    float: left;
+}
+
+.shap-bar.negative {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    float: right;
+}
+
+.shap-val {
+    width: 80px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.shap-val.pos-text {
+    color: #38bdf8;
+}
+
+.shap-val.neg-text {
+    color: #f87171;
+}
+
+/* Loss Graph Card */
+.chart-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-card);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 968px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .sidebar .card {
+        flex: 1;
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .sidebar {
+        flex-direction: column;
+    }
+    
+    .sidebar .card {
+        width: 100%;
+    }
+    
+    .main-container {
+        padding: 0 1rem;
+        margin: 1.5rem auto;
+    }
+    
+    .pred-price {
+        font-size: 3rem;
+    }
+    
+    .shap-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .shap-bar-container {
+        width: 100%;
+        margin: 0;
+    }
+    
+    .shap-val {
+        text-align: left;
+    }
+}
